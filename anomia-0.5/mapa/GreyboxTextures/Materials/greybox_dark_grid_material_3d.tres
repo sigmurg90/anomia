@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c8rty3sfscsgh"]
+
+[ext_resource type="Texture2D" uid="uid://yi617k7gqkcg" path="res://mapa/GreyboxTextures/greybox_dark_grid.png" id="1_dcs7c"]
+
+[resource]
+albedo_texture = ExtResource("1_dcs7c")
+uv1_triplanar = true
+uv1_world_triplanar = true

@@ -3,6 +3,7 @@ class_name Avatar
 
 # Parámetros
 @export var SPEED: float = 50.0
+@export var SPEED_MULTIPLYER : float = 2.5
 ## Con GRAVITY_MULTIPLIER 5 la gravedad efectiva es ~49 m/s²: con 25 de
 ## impulso el brinco llegaba a 6.4 m — por ENCIMA de los muros del mapa
 ## (4.5 m) y se salía del nivel. Con 12 el brinco es ~1.5 m: sirve para
@@ -33,6 +34,8 @@ var llaves = [Llave.eLlave]
 		volumen_ambiente = _volumen_ambiente
 		if sfx_ambiente:
 			sfx_ambiente.volume_linear = volumen_ambiente
+			
+var RUNNING : float = 1
 
 func _ready() -> void:
 	# El avatar REACCIONA a su componente de salud: el dato vive en
@@ -80,6 +83,11 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	# INPUT
+	if Input.is_action_pressed("running"):
+		RUNNING = SPEED * SPEED_MULTIPLYER
+	else:
+		RUNNING = SPEED
+		
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := Vector3.ZERO
 
@@ -101,8 +109,8 @@ func _physics_process(delta: float) -> void:
 			
 	# VELOCIDAD
 	if direction != Vector3.ZERO:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity.x = direction.x * RUNNING
+		velocity.z = direction.z * RUNNING
 	else:
 		# Frenado abrupto
 		velocity.x = 0.0

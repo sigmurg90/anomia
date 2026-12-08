@@ -423,7 +423,6 @@ stream = ExtResource("11_hurt")
 [node name="SFXAmbiente" type="AudioStreamPlayer" parent="Audio" unique_id=666658170]
 stream = ExtResource("25_yr6ag")
 volume_db = -13.513
-autoplay = true
 
 [node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=1799704294]
 
@@ -434,4 +433,3 @@ stream = ExtResource("12_66p86")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32823515, 0, 0)
 stream = ExtResource("11_y7hc2")
 volume_db = -32.0
-autoplay = true
